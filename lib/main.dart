@@ -1,21 +1,45 @@
 import 'package:flutter/material.dart';
-import 'ui/produk_form.dart';
+import 'package:ilham_flutter/page/beranda_page.dart';
+import 'package:ilham_flutter/page/profile_page.dart';
 
 void main() {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  int currentPage = 0;
+
+  final List<Widget> pages = const [BerandaPage(), ProfilePage()];
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
+      debugShowCheckedModeBanner: false,
+
+      // ✅ FIX CherryToast TANPA NGERUSAK NAVIGASI
+      builder: (context, child) {
+        return Stack(children: [child!]);
+      },
+
+      home: Scaffold(
+        body: pages[currentPage],
+
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: currentPage,
+          onTap: (i) => setState(() => currentPage = i),
+          items: const [
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: "Beranda"),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+          ],
+        ),
       ),
-      home: const ProdukForm(),
     );
   }
 }

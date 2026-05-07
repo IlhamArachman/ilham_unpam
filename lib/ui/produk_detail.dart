@@ -19,7 +19,7 @@ class ProdukDetail extends StatelessWidget {
         title: const Text('Detail Produk'),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -29,23 +29,29 @@ class ProdukDetail extends StatelessWidget {
             ),
             const Divider(),
             const SizedBox(height: 10),
+
             Row(
               children: [
-                const Text('Kode Produk  : ', style: TextStyle(fontWeight: FontWeight.bold)),
+                const Text("Kode Produk: ",
+                    style: TextStyle(fontWeight: FontWeight.bold)),
                 Text(kodeProduk),
               ],
             ),
             const SizedBox(height: 8),
+
             Row(
               children: [
-                const Text('Nama Produk  : ', style: TextStyle(fontWeight: FontWeight.bold)),
+                const Text("Nama Produk: ",
+                    style: TextStyle(fontWeight: FontWeight.bold)),
                 Text(namaProduk),
               ],
             ),
             const SizedBox(height: 8),
+
             Row(
               children: [
-                const Text('Harga Produk : ', style: TextStyle(fontWeight: FontWeight.bold)),
+                const Text("Harga Produk: ",
+                    style: TextStyle(fontWeight: FontWeight.bold)),
                 Text(hargaProduk),
               ],
             ),
